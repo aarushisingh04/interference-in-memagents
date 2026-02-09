@@ -1,0 +1,39 @@
+BILLING SUPPORT KNOWLEDGE BASE
+==============================
+
+Subscription Plans
+------------------
+- Basic: $29/month - 100GB storage, email support, 10 devices
+- Pro: $99/month - 500GB storage, priority support, 50 devices, advanced analytics
+- Enterprise: $299/month - Unlimited storage, dedicated manager, SLA, unlimited devices
+
+Annual Discount: 20% off when paying annually
+Student Discount: 15% off with valid .edu email
+
+Refund Policy
+-------------
+- Full Refund: Within 30 days of purchase, no questions asked
+- Prorated Refund: After 30 days, based on remaining subscription time
+- Hardware Returns: 60-day return window, must include all accessories
+- Late Fee Waiver: First-time waiver available, subsequent waivers require manager
+
+Payment Methods
+---------------
+- Credit Cards: Visa, Mastercard, Amex, Discover
+- PayPal: Linked to billing account
+- Bank Transfer: Available for Enterprise, 5 business day processing
+- Crypto: Not currently accepted
+
+Invoice Information
+-------------------
+- Billing Cycle: 1st of each month for monthly, anniversary for annual
+- Invoice Delivery: Email (PDF), also available in account dashboard
+- Tax: Collected based on service address jurisdiction
+- Currency: USD only, converted at payment processor rate
+
+Cancellation Process
+--------------------
+- Monthly: Immediate cancellation, access until end of current period
+- Annual: Cancel anytime, no refund for remaining months (prorated refund available within 30 days)
+- Grace Period: 5 days after billing date before service suspension
+- Reactivation: Within 30 days maintains all data, after 30 days data deleted

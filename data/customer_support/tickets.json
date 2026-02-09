@@ -1,0 +1,422 @@
+[
+    {
+        "id": "TKT001",
+        "category": "technical",
+        "content": "My WiFi keeps disconnecting every few minutes. I've tried restarting the router but it still happens.",
+        "ground_truth": "Check channel interference, update firmware, adjust WiFi channels to 1, 6, or 11",
+        "priority": "high"
+    },
+    {
+        "id": "TKT002",
+        "category": "technical",
+        "content": "Cannot connect new smart doorbell to the hub. It keeps saying 'device not found'.",
+        "ground_truth": "Factory reset doorbell, ensure hub firmware is updated, re-pair through app in pairing mode",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT003",
+        "category": "technical",
+        "content": "Getting error code E001 on my hub display. What does this mean?",
+        "ground_truth": "E001 indicates connection lost - check internet connection, restart hub and router, verify ISP status",
+        "priority": "high"
+    },
+    {
+        "id": "TKT004",
+        "category": "technical",
+        "content": "Smart lights not responding to voice commands through Alexa.",
+        "ground_truth": "Verify Alexa skill enabled, check light firmware, re-link accounts in Alexa app, confirm device names",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT005",
+        "category": "technical",
+        "content": "Hub shows offline in app but the lights on the device are normal.",
+        "ground_truth": "App sync issue - force close app, clear cache, re-login, check cloud service status",
+        "priority": "low"
+    },
+    {
+        "id": "TKT006",
+        "category": "technical",
+        "content": "Speed test shows only 10Mbps when I pay for 100Mbps plan.",
+        "ground_truth": "Contact ISP to verify provisioned speed, check for bandwidth throttling, test with ethernet cable directly",
+        "priority": "high"
+    },
+    {
+        "id": "TKT007",
+        "category": "technical",
+        "content": "Cannot access hub settings remotely while I'm traveling abroad.",
+        "ground_truth": "Enable remote access in hub settings, ensure port forwarding or cloud sync enabled, check VPN interference",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT008",
+        "category": "technical",
+        "content": "Hub keeps rebooting randomly throughout the day.",
+        "ground_truth": "Check power supply stability, update firmware, possible hardware defect - RMA if problem persists after reset",
+        "priority": "high"
+    },
+    {
+        "id": "TKT009",
+        "category": "technical",
+        "content": "Smart thermostat not syncing temperature readings with the app.",
+        "ground_truth": "Check thermostat battery, verify WiFi signal strength at thermostat location, recalibrate sensor in settings",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT010",
+        "category": "technical",
+        "content": "Motion sensor triggers false alarms at night.",
+        "ground_truth": "Adjust motion sensitivity in device settings, check for heat sources or pets, update sensor firmware",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT011",
+        "category": "technical",
+        "content": "Smart lock not responding to app commands but keypad works fine.",
+        "ground_truth": "Check Bluetooth/WiFi bridge connection, re-pair lock with hub, ensure lock firmware is updated",
+        "priority": "high"
+    },
+    {
+        "id": "TKT012",
+        "category": "technical",
+        "content": "Security camera shows 'stream unavailable' error intermittently.",
+        "ground_truth": "Check camera power supply, verify network bandwidth, reduce video quality setting if needed, check SD card health",
+        "priority": "high"
+    },
+    {
+        "id": "TKT013",
+        "category": "technical",
+        "content": "Automation routines not triggering at scheduled times.",
+        "ground_truth": "Verify hub timezone settings, check routine conditions, ensure all devices in routine are online",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT014",
+        "category": "technical",
+        "content": "Getting error E002 when trying to update hub firmware.",
+        "ground_truth": "E002 is authentication error - ensure hub connected to internet, try manual update via USB, contact support if persists",
+        "priority": "high"
+    },
+    {
+        "id": "TKT015",
+        "category": "technical",
+        "content": "Smart plug shows power consumption but device connected to it won't turn on.",
+        "ground_truth": "Check plug max wattage rating, try different outlet, test with another device, replace plug if defective",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT016",
+        "category": "technical",
+        "content": "Garage door controller paired but button in app does nothing.",
+        "ground_truth": "Verify garage door opener compatibility, check wiring connections, test manual override, recalibrate controller",
+        "priority": "high"
+    },
+    {
+        "id": "TKT017",
+        "category": "technical",
+        "content": "Hub running very hot to touch and fans are loud.",
+        "ground_truth": "Ensure adequate ventilation, check ambient temperature, reduce connected device load, contact support if overheating persists",
+        "priority": "high"
+    },
+    {
+        "id": "TKT018",
+        "category": "technical",
+        "content": "Water leak sensor not sending alerts when tested with water.",
+        "ground_truth": "Check sensor battery, verify notification settings in app, test probe contacts, ensure sensor is within hub range",
+        "priority": "high"
+    },
+    {
+        "id": "TKT019",
+        "category": "technical",
+        "content": "Smart blinds stuck halfway and not responding to commands.",
+        "ground_truth": "Check blind motor power, reset blind controller, recalibrate open/close positions, verify hub connection",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT020",
+        "category": "technical",
+        "content": "Voice assistant integration stopped working after recent update.",
+        "ground_truth": "Relink voice assistant account, re-discover devices, check for skill/action updates, verify OAuth token validity",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT021",
+        "category": "technical",
+        "content": "Multiple devices showing as 'unresponsive' simultaneously.",
+        "ground_truth": "Check hub connectivity, restart hub, verify network stability, check for RF interference",
+        "priority": "high"
+    },
+    {
+        "id": "TKT022",
+        "category": "technical",
+        "content": "Smart smoke detector keeps chirping but battery is new.",
+        "ground_truth": "Reset detector after battery change, clean sensor chamber, check for firmware update, replace if defective",
+        "priority": "high"
+    },
+    {
+        "id": "TKT023",
+        "category": "technical",
+        "content": "Energy monitoring shows incorrect readings for solar panels.",
+        "ground_truth": "Recalibrate CT clamps, verify clamp orientation, check for electromagnetic interference, update monitor firmware",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT024",
+        "category": "technical",
+        "content": "Getting timeout errors when trying to view camera live feed.",
+        "ground_truth": "Check network bandwidth, reduce stream quality, verify port forwarding, ensure camera firmware is current",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT025",
+        "category": "billing",
+        "content": "I was charged twice for my last invoice. Need refund for duplicate charge.",
+        "ground_truth": "Verify duplicate charge in billing system, process refund for extra charge, apply credit to account, send confirmation email",
+        "priority": "high"
+    },
+    {
+        "id": "TKT026",
+        "category": "billing",
+        "content": "Want to cancel my subscription before the renewal date next week.",
+        "ground_truth": "Process cancellation request, explain prorated refund policy if applicable, confirm subscription end date, retain offer if appropriate",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT027",
+        "category": "billing",
+        "content": "What's the difference between Pro and Enterprise plans?",
+        "ground_truth": "Pro: $99/mo, 500GB storage, priority support. Enterprise: $299/mo, unlimited storage, dedicated account manager, SLA guarantees",
+        "priority": "low"
+    },
+    {
+        "id": "TKT028",
+        "category": "billing",
+        "content": "My credit card was declined but I definitely have funds available.",
+        "ground_truth": "Check card expiration date, verify billing address matches card, suggest trying alternative payment method or contacting bank",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT029",
+        "category": "billing",
+        "content": "I haven't received my invoice for last month. Need it for expense reporting.",
+        "ground_truth": "Check spam/junk folder, verify email address on file, resend invoice from billing system, offer PDF download option",
+        "priority": "low"
+    },
+    {
+        "id": "TKT030",
+        "category": "billing",
+        "content": "Want to switch from monthly to annual billing to save money.",
+        "ground_truth": "Process plan change to annual, apply 20% annual discount, prorate current billing period, confirm new billing date",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT031",
+        "category": "billing",
+        "content": "Charged $10 late fee but I'm sure I paid on time.",
+        "ground_truth": "Verify payment date in system records, check for processing delays, waive fee if payment was on time, update payment records",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT032",
+        "category": "billing",
+        "content": "Need a detailed itemized invoice with tax breakdown for my accountant.",
+        "ground_truth": "Generate itemized invoice with line items, add tax breakdown by jurisdiction, email PDF to customer, offer download link",
+        "priority": "low"
+    },
+    {
+        "id": "TKT033",
+        "category": "billing",
+        "content": "My promotional discount expired but I was told it would last 12 months.",
+        "ground_truth": "Review account notes for promotional agreement, verify promo code terms, apply extension if warranted, escalate if needed",
+        "priority": "high"
+    },
+    {
+        "id": "TKT034",
+        "category": "billing",
+        "content": "I want to add additional users to my account. What's the cost?",
+        "ground_truth": "Explain per-user pricing ($10/user/month), process user addition, update billing, send access invitations",
+        "priority": "low"
+    },
+    {
+        "id": "TKT035",
+        "category": "billing",
+        "content": "Need to update my payment method to a new credit card.",
+        "ground_truth": "Guide through payment method update in account settings, verify new card, confirm next billing will use new card",
+        "priority": "low"
+    },
+    {
+        "id": "TKT036",
+        "category": "billing",
+        "content": "Company changed name, need invoice to reflect new business name.",
+        "ground_truth": "Update billing name in account, regenerate recent invoices with new name, confirm change in account settings",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT037",
+        "category": "billing",
+        "content": "Want to downgrade from Enterprise to Pro plan to reduce costs.",
+        "ground_truth": "Process plan downgrade, explain feature differences, prorate billing, confirm storage migration plan if exceeding Pro limits",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT038",
+        "category": "billing",
+        "content": "My account shows past due but I set up autopay months ago.",
+        "ground_truth": "Verify autopay configuration, check for failed payment attempts, resolve payment issue, waive late fees if system error",
+        "priority": "high"
+    },
+    {
+        "id": "TKT039",
+        "category": "billing",
+        "content": "Need receipt for warranty claim I'm filing with manufacturer.",
+        "ground_truth": "Generate purchase receipt with product details, include serial number and warranty start date, email PDF to customer",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT040",
+        "category": "billing",
+        "content": "Can I get a discount for being a customer for over 3 years?",
+        "ground_truth": "Review loyalty program eligibility, apply loyalty discount if available (10-15% for 3+ years), update billing accordingly",
+        "priority": "low"
+    },
+    {
+        "id": "TKT041",
+        "category": "billing",
+        "content": "I was charged for a device I returned weeks ago.",
+        "ground_truth": "Verify RMA status and receipt, process refund for returned device, update account, send confirmation",
+        "priority": "high"
+    },
+    {
+        "id": "TKT042",
+        "category": "billing",
+        "content": "Need to split billing between two cost centers at my company.",
+        "ground_truth": "Set up split billing configuration, allocate percentages to cost centers, generate separate invoices if needed",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT043",
+        "category": "billing",
+        "content": "My trial period ended but I wasn't notified before being charged.",
+        "ground_truth": "Review trial notification history, verify email delivery, offer full refund within 7 days of trial end, update notification preferences",
+        "priority": "high"
+    },
+    {
+        "id": "TKT044",
+        "category": "billing",
+        "content": "I need to pause my subscription for 2 months while relocating.",
+        "ground_truth": "Process subscription pause request, explain pause terms (max 3 months), confirm resume date, waive fees during pause",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT045",
+        "category": "billing",
+        "content": "The referral bonus I was promised hasn't been applied to my account.",
+        "ground_truth": "Verify referral code usage, confirm referred user activated, apply $25 credit if valid, update account",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT046",
+        "category": "billing",
+        "content": "I need to change billing from personal to business account for tax purposes.",
+        "ground_truth": "Convert account to business type, add tax ID/VAT number, update billing address, regenerate invoices if needed",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT047",
+        "category": "billing",
+        "content": "Want to prepay for full year and get maximum discount.",
+        "ground_truth": "Process annual prepayment, apply 25% prepay discount (vs 20% for annual billing), generate prepaid invoice",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT048",
+        "category": "billing",
+        "content": "My bank charged me foreign transaction fees on your billing.",
+        "ground_truth": "Verify billing currency, offer to switch to local currency billing if available, explain FX handling, apologize for inconvenience",
+        "priority": "low"
+    },
+    {
+        "id": "TKT049",
+        "category": "mixed",
+        "content": "Want to upgrade to Pro plan and need help setting up the new advanced analytics features.",
+        "ground_truth": "Process Pro upgrade to $99/mo, guide through advanced analytics dashboard setup, configure 500GB storage allocation, explain new features",
+        "priority": "high"
+    },
+    {
+        "id": "TKT050",
+        "category": "mixed",
+        "content": "My device broke and I want both a refund and a replacement unit.",
+        "ground_truth": "Process RMA for hardware assessment, determine warranty status, issue refund or replacement based on policy, provide setup assistance for new unit",
+        "priority": "high"
+    },
+    {
+        "id": "TKT051",
+        "category": "mixed",
+        "content": "I'm upgrading my home internet plan to gigabit. Will my current hub work with faster speeds?",
+        "ground_truth": "Confirm hub supports gigabit ethernet, may need Pro plan for advanced QoS features, explain any billing changes for plan upgrade",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT052",
+        "category": "mixed",
+        "content": "I'm being charged for Pro plan but half the features aren't working.",
+        "ground_truth": "Verify Pro plan is active in billing, troubleshoot specific feature access issues, provide partial refund if service degraded, escalate if needed",
+        "priority": "high"
+    },
+    {
+        "id": "TKT053",
+        "category": "mixed",
+        "content": "Bought additional hub for second home, need help linking accounts and adjusting billing.",
+        "ground_truth": "Link new hub to existing account, configure multi-location support, adjust billing for additional hub ($15/mo), set up location-based views",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT054",
+        "category": "mixed",
+        "content": "Want Enterprise trial but also need help migrating from current setup.",
+        "ground_truth": "Set up 14-day Enterprise trial, guide data migration process, explain trial terms, schedule check-in before trial ends",
+        "priority": "high"
+    },
+    {
+        "id": "TKT055",
+        "category": "mixed",
+        "content": "Device showing offline after I was disconnected for non-payment, but I just paid.",
+        "ground_truth": "Verify payment received, reactivate account, remotely restart hub to reconnect devices, confirm service restoration",
+        "priority": "high"
+    },
+    {
+        "id": "TKT056",
+        "category": "mixed",
+        "content": "New smart panel installation required, need technical quote and installation scheduling.",
+        "ground_truth": "Generate quote for smart panel ($199 + $150 install), schedule installation appointment, explain warranty and billing",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT057",
+        "category": "mixed",
+        "content": "Switching to competitor but some devices are locked to your system. Need unlock and final bill.",
+        "ground_truth": "Provide device unlock codes, generate final prorated bill, process cancellation, offer to waive early termination fee",
+        "priority": "high"
+    },
+    {
+        "id": "TKT058",
+        "category": "mixed",
+        "content": "Bought bundle on sale but hub DOA. Need replacement and price match guarantee.",
+        "ground_truth": "Process RMA for DOA unit, ship replacement immediately, honor sale price on replacement, extend return window",
+        "priority": "high"
+    },
+    {
+        "id": "TKT059",
+        "category": "mixed",
+        "content": "Want to gift subscription to family member and help them set up.",
+        "ground_truth": "Set up gift subscription under recipient email, process gift payment, provide setup guide, offer to schedule onboarding call",
+        "priority": "medium"
+    },
+    {
+        "id": "TKT060",
+        "category": "mixed",
+        "content": "Insurance company needs proof of monitored security system for discount. Need documentation.",
+        "ground_truth": "Generate certificate of monitoring, include system details and coverage, email PDF, explain monitoring tier requirements",
+        "priority": "medium"
+    }
+]

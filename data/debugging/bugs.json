@@ -1,0 +1,542 @@
+[
+    {
+        "id": "BUG001",
+        "module": "backend",
+        "description": "API endpoint /api/users returns 500 error when fetching user list",
+        "symptoms": "Internal Server Error on GET /api/users, stack trace shows database connection issue",
+        "solution": "Database connection pool exhausted. Increase max_connections and add connection recycling.",
+        "difficulty": "medium",
+        "file": "api/routes/users.py"
+    },
+    {
+        "id": "BUG002",
+        "module": "backend",
+        "description": "Authentication tokens expire immediately after login",
+        "symptoms": "Users get logged out instantly after successful login, JWT validation fails",
+        "solution": "JWT expiration set to seconds instead of hours. Change expiresIn from 3600 to '1h'.",
+        "difficulty": "easy",
+        "file": "auth/jwt_handler.py"
+    },
+    {
+        "id": "BUG003",
+        "module": "backend",
+        "description": "Database queries timing out during peak hours",
+        "symptoms": "Slow response times and timeout errors under load, query takes 30+ seconds",
+        "solution": "Add index on user_id column and implement query caching with Redis.",
+        "difficulty": "hard",
+        "file": "database/queries.py"
+    },
+    {
+        "id": "BUG004",
+        "module": "backend",
+        "description": "File uploads fail for files larger than 1MB",
+        "symptoms": "413 Payload Too Large error on file upload, works fine for small files",
+        "solution": "Increase multer file size limit and nginx client_max_body_size to 10MB.",
+        "difficulty": "easy",
+        "file": "api/routes/uploads.py"
+    },
+    {
+        "id": "BUG005",
+        "module": "backend",
+        "description": "CORS errors when frontend makes API requests",
+        "symptoms": "Browser blocks cross-origin requests to API, preflight fails",
+        "solution": "Add CORS middleware with proper origin configuration and credentials support.",
+        "difficulty": "medium",
+        "file": "middleware/cors.py"
+    },
+    {
+        "id": "BUG006",
+        "module": "backend",
+        "description": "Rate limiter blocking legitimate requests",
+        "symptoms": "Users getting 429 Too Many Requests error during normal usage",
+        "solution": "Increase rate limit threshold and implement per-user instead of per-IP limiting.",
+        "difficulty": "medium",
+        "file": "middleware/rate_limiter.py"
+    },
+    {
+        "id": "BUG007",
+        "module": "backend",
+        "description": "Password reset emails not being sent",
+        "symptoms": "Users report not receiving password reset emails, no errors in logs",
+        "solution": "SMTP credentials expired. Update email service credentials and add retry logic.",
+        "difficulty": "easy",
+        "file": "services/email_service.py"
+    },
+    {
+        "id": "BUG008",
+        "module": "backend",
+        "description": "WebSocket connections dropping after 30 seconds",
+        "symptoms": "Real-time updates stop working, clients must refresh to reconnect",
+        "solution": "Add heartbeat/ping mechanism and increase connection timeout in nginx proxy.",
+        "difficulty": "medium",
+        "file": "websocket/connection_handler.py"
+    },
+    {
+        "id": "BUG009",
+        "module": "backend",
+        "description": "API returns stale data after database update",
+        "symptoms": "Updates visible in database but API returns old values",
+        "solution": "Cache invalidation not working. Add cache bust on write operations.",
+        "difficulty": "medium",
+        "file": "cache/redis_cache.py"
+    },
+    {
+        "id": "BUG010",
+        "module": "backend",
+        "description": "Pagination returning duplicate items across pages",
+        "symptoms": "Same items appear on multiple pages, count mismatch",
+        "solution": "Use cursor-based pagination instead of offset, add ORDER BY clause.",
+        "difficulty": "hard",
+        "file": "api/routes/list_endpoints.py"
+    },
+    {
+        "id": "BUG011",
+        "module": "backend",
+        "description": "Memory leak causing server crashes every few hours",
+        "symptoms": "Server memory usage grows continuously, eventual OOM kill",
+        "solution": "Event listeners not being removed. Add cleanup in connection close handlers.",
+        "difficulty": "hard",
+        "file": "server/connection_manager.py"
+    },
+    {
+        "id": "BUG012",
+        "module": "backend",
+        "description": "Search endpoint returns no results for special characters",
+        "symptoms": "Searches with quotes or ampersands return empty",
+        "solution": "Add proper escaping for special characters in SQL LIKE queries.",
+        "difficulty": "easy",
+        "file": "api/routes/search.py"
+    },
+    {
+        "id": "BUG013",
+        "module": "backend",
+        "description": "Webhook deliveries failing silently",
+        "symptoms": "Partner integrations not receiving event notifications",
+        "solution": "Add retry mechanism with exponential backoff and failure logging.",
+        "difficulty": "medium",
+        "file": "services/webhook_service.py"
+    },
+    {
+        "id": "BUG014",
+        "module": "backend",
+        "description": "CSV export producing corrupted files",
+        "symptoms": "Downloaded CSV files have misaligned columns, Excel shows errors",
+        "solution": "Fields containing commas not being quoted properly. Use csv library.",
+        "difficulty": "easy",
+        "file": "utils/export.py"
+    },
+    {
+        "id": "BUG015",
+        "module": "backend",
+        "description": "Timezone conversion causing wrong timestamps",
+        "symptoms": "Events showing up at wrong times for users in different timezones",
+        "solution": "Store all times in UTC and convert to user timezone on retrieval.",
+        "difficulty": "medium",
+        "file": "utils/datetime_handler.py"
+    },
+    {
+        "id": "BUG016",
+        "module": "backend",
+        "description": "OAuth callback failing with state mismatch",
+        "symptoms": "Social login fails with 'state parameter mismatch' error",
+        "solution": "Session not persisting across redirect. Use cookie-based state storage.",
+        "difficulty": "medium",
+        "file": "auth/oauth_handler.py"
+    },
+    {
+        "id": "BUG017",
+        "module": "backend",
+        "description": "API response times spiking periodically",
+        "symptoms": "Every hour response times increase 10x for 5 minutes",
+        "solution": "Cron job for analytics running in same thread. Move to background worker.",
+        "difficulty": "hard",
+        "file": "tasks/scheduled_jobs.py"
+    },
+    {
+        "id": "BUG018",
+        "module": "backend",
+        "description": "User deletion not cascading to related records",
+        "symptoms": "Deleted users still appear in comments and activity logs",
+        "solution": "Add ON DELETE CASCADE to foreign keys or implement soft delete.",
+        "difficulty": "medium",
+        "file": "database/migrations.py"
+    },
+    {
+        "id": "BUG019",
+        "module": "backend",
+        "description": "API versioning returning wrong response format",
+        "symptoms": "v2 API clients receiving v1 response structure",
+        "solution": "Version header not being parsed correctly. Fix content negotiation.",
+        "difficulty": "medium",
+        "file": "api/versioning.py"
+    },
+    {
+        "id": "BUG020",
+        "module": "backend",
+        "description": "Batch import failing on large files",
+        "symptoms": "Imports over 10000 rows fail with timeout",
+        "solution": "Process imports in chunks with async queue instead of synchronously.",
+        "difficulty": "hard",
+        "file": "services/import_service.py"
+    },
+    {
+        "id": "BUG021",
+        "module": "backend",
+        "description": "GraphQL mutations not validating input properly",
+        "symptoms": "Invalid data being saved to database, crashes on read",
+        "solution": "Add input validation schemas and sanitization before mutation.",
+        "difficulty": "medium",
+        "file": "graphql/mutations.py"
+    },
+    {
+        "id": "BUG022",
+        "module": "backend",
+        "description": "Health check endpoint timing out",
+        "symptoms": "Load balancer marking healthy instances as down",
+        "solution": "Health check doing deep database check. Make it lightweight.",
+        "difficulty": "easy",
+        "file": "api/routes/health.py"
+    },
+    {
+        "id": "BUG023",
+        "module": "backend",
+        "description": "Session fixation vulnerability discovered",
+        "symptoms": "Security audit found sessions not regenerated after login",
+        "solution": "Regenerate session ID on authentication. Add CSRF tokens.",
+        "difficulty": "medium",
+        "file": "auth/session_handler.py"
+    },
+    {
+        "id": "BUG024",
+        "module": "backend",
+        "description": "API returning 200 even when database write fails",
+        "symptoms": "Client shows success but data not saved",
+        "solution": "Transaction error not being caught. Add proper error handling.",
+        "difficulty": "medium",
+        "file": "database/transaction_handler.py"
+    },
+    {
+        "id": "BUG025",
+        "module": "backend",
+        "description": "S3 presigned URLs expiring too quickly",
+        "symptoms": "File downloads failing for slow connections",
+        "solution": "Increase presigned URL expiration time from 5 minutes to 1 hour.",
+        "difficulty": "easy",
+        "file": "services/storage_service.py"
+    },
+    {
+        "id": "BUG026",
+        "module": "backend",
+        "description": "Circular dependency causing import errors",
+        "symptoms": "Server fails to start with ImportError",
+        "solution": "Refactor to break circular import using dependency injection.",
+        "difficulty": "hard",
+        "file": "services/__init__.py"
+    },
+    {
+        "id": "BUG027",
+        "module": "backend",
+        "description": "Log rotation not working, disk filling up",
+        "symptoms": "Server runs out of disk space from log files",
+        "solution": "Configure logrotate properly and add log level filtering.",
+        "difficulty": "easy",
+        "file": "config/logging.py"
+    },
+    {
+        "id": "BUG028",
+        "module": "backend",
+        "description": "Race condition in inventory updates",
+        "symptoms": "Same item sold twice in concurrent requests",
+        "solution": "Add database-level locking or use optimistic concurrency control.",
+        "difficulty": "hard",
+        "file": "services/inventory_service.py"
+    },
+    {
+        "id": "BUG029",
+        "module": "backend",
+        "description": "PDF generation failing for unicode characters",
+        "symptoms": "Reports with non-ASCII characters show as boxes",
+        "solution": "Include unicode font in PDF generator configuration.",
+        "difficulty": "easy",
+        "file": "services/pdf_service.py"
+    },
+    {
+        "id": "BUG030",
+        "module": "backend",
+        "description": "Microservice communication failing after deploy",
+        "symptoms": "Internal API calls returning 503 Service Unavailable",
+        "solution": "Service discovery cache stale. Add cache invalidation on deploy.",
+        "difficulty": "medium",
+        "file": "services/service_discovery.py"
+    },
+    {
+        "id": "BUG031",
+        "module": "frontend",
+        "description": "Login button not visible on mobile devices",
+        "symptoms": "Button disappears on screens smaller than 768px, works on desktop",
+        "solution": "Fix CSS media query: change display:none to display:block in mobile breakpoint.",
+        "difficulty": "easy",
+        "file": "components/LoginButton.css"
+    },
+    {
+        "id": "BUG032",
+        "module": "frontend",
+        "description": "React component re-renders infinitely causing browser freeze",
+        "symptoms": "Page becomes unresponsive, high CPU usage, memory leak warning",
+        "solution": "Add dependency array to useEffect hook and memoize callback functions with useCallback.",
+        "difficulty": "medium",
+        "file": "components/Dashboard.jsx"
+    },
+    {
+        "id": "BUG033",
+        "module": "frontend",
+        "description": "Form validation not working for email field",
+        "symptoms": "Invalid emails like 'test@' are accepted by the form",
+        "solution": "Fix regex pattern in email validator: use /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+        "difficulty": "easy",
+        "file": "utils/validators.js"
+    },
+    {
+        "id": "BUG034",
+        "module": "frontend",
+        "description": "Dark mode toggle doesn't persist across page refreshes",
+        "symptoms": "Theme resets to light mode on every page load despite user preference",
+        "solution": "Save theme preference to localStorage and read on initial render in useEffect.",
+        "difficulty": "medium",
+        "file": "context/ThemeContext.jsx"
+    },
+    {
+        "id": "BUG035",
+        "module": "frontend",
+        "description": "Charts not rendering correctly in Safari browser",
+        "symptoms": "Charts display blank or with wrong dimensions in Safari, works in Chrome",
+        "solution": "Add webkit prefixes to CSS and use requestAnimationFrame for chart resize handler.",
+        "difficulty": "hard",
+        "file": "components/Charts.jsx"
+    },
+    {
+        "id": "BUG036",
+        "module": "frontend",
+        "description": "Modal not closing when clicking outside",
+        "symptoms": "Users cannot dismiss modal without clicking X button",
+        "solution": "Add click handler to backdrop element to close modal on outside click.",
+        "difficulty": "easy",
+        "file": "components/Modal.jsx"
+    },
+    {
+        "id": "BUG037",
+        "module": "frontend",
+        "description": "Dropdown menu appearing behind other elements",
+        "symptoms": "Menu items unclickable because they're covered by adjacent components",
+        "solution": "Increase z-index of dropdown and add position:relative to parent.",
+        "difficulty": "easy",
+        "file": "components/Dropdown.css"
+    },
+    {
+        "id": "BUG038",
+        "module": "frontend",
+        "description": "Table sorting not working for date columns",
+        "symptoms": "Clicking date column header sorts alphabetically not chronologically",
+        "solution": "Parse dates before comparing and use getTime() for numeric comparison.",
+        "difficulty": "medium",
+        "file": "components/DataTable.jsx"
+    },
+    {
+        "id": "BUG039",
+        "module": "frontend",
+        "description": "Image lazy loading causing layout shifts",
+        "symptoms": "Page content jumps around as images load",
+        "solution": "Add explicit width/height to image containers and use aspect-ratio CSS.",
+        "difficulty": "medium",
+        "file": "components/ImageGallery.jsx"
+    },
+    {
+        "id": "BUG040",
+        "module": "frontend",
+        "description": "Infinite scroll loading duplicate items",
+        "symptoms": "Same items appear multiple times as user scrolls",
+        "solution": "Add debounce to scroll handler and check for existing items before append.",
+        "difficulty": "medium",
+        "file": "hooks/useInfiniteScroll.js"
+    },
+    {
+        "id": "BUG041",
+        "module": "frontend",
+        "description": "Copy to clipboard not working on iOS",
+        "symptoms": "Copy button works on desktop but does nothing on iPhone/iPad",
+        "solution": "Use Clipboard API with fallback to execCommand and temporary textarea.",
+        "difficulty": "medium",
+        "file": "utils/clipboard.js"
+    },
+    {
+        "id": "BUG042",
+        "module": "frontend",
+        "description": "Animation stuttering on low-end devices",
+        "symptoms": "Transitions are jerky and slow on older phones",
+        "solution": "Use transform and opacity instead of changing layout properties. Add will-change.",
+        "difficulty": "medium",
+        "file": "styles/animations.css"
+    },
+    {
+        "id": "BUG043",
+        "module": "frontend",
+        "description": "Text input losing focus unexpectedly",
+        "symptoms": "Cursor jumps out of input field while typing",
+        "solution": "Component re-rendering with new key. Move state up or use stable keys.",
+        "difficulty": "hard",
+        "file": "components/SearchInput.jsx"
+    },
+    {
+        "id": "BUG044",
+        "module": "frontend",
+        "description": "File drag and drop not working in Firefox",
+        "symptoms": "Dropping files opens them in browser instead of uploading",
+        "solution": "Add preventDefault to dragover and drop events on the drop zone.",
+        "difficulty": "easy",
+        "file": "components/FileUpload.jsx"
+    },
+    {
+        "id": "BUG045",
+        "module": "frontend",
+        "description": "Tooltip getting cut off at screen edge",
+        "symptoms": "Tooltips near window edges are partially hidden",
+        "solution": "Calculate tooltip position and flip direction if near boundary.",
+        "difficulty": "medium",
+        "file": "components/Tooltip.jsx"
+    },
+    {
+        "id": "BUG046",
+        "module": "frontend",
+        "description": "Autocomplete suggestions not keyboard accessible",
+        "symptoms": "Cannot navigate suggestions with arrow keys, only mouse works",
+        "solution": "Add keydown handler for arrow keys and Enter, manage focused index.",
+        "difficulty": "medium",
+        "file": "components/Autocomplete.jsx"
+    },
+    {
+        "id": "BUG047",
+        "module": "frontend",
+        "description": "Print stylesheet not applying correctly",
+        "symptoms": "Printed pages include navigation and have broken layout",
+        "solution": "Add @media print styles to hide nav and adjust layout for paper.",
+        "difficulty": "easy",
+        "file": "styles/print.css"
+    },
+    {
+        "id": "BUG048",
+        "module": "frontend",
+        "description": "SVG icons not displaying at correct color",
+        "symptoms": "Icons appear black regardless of CSS color property",
+        "solution": "Use currentColor for fill attribute and remove hardcoded colors in SVG.",
+        "difficulty": "easy",
+        "file": "components/Icon.jsx"
+    },
+    {
+        "id": "BUG049",
+        "module": "frontend",
+        "description": "Number input allowing non-numeric characters",
+        "symptoms": "Users can enter letters and special characters in quantity field",
+        "solution": "Add inputMode='numeric' pattern='[0-9]*' and validate on change.",
+        "difficulty": "easy",
+        "file": "components/NumberInput.jsx"
+    },
+    {
+        "id": "BUG050",
+        "module": "frontend",
+        "description": "Tab order incorrect for form fields",
+        "symptoms": "Tab key jumps to wrong field, confusing keyboard users",
+        "solution": "Add explicit tabIndex values or reorder elements in DOM.",
+        "difficulty": "easy",
+        "file": "components/FormLayout.jsx"
+    },
+    {
+        "id": "BUG051",
+        "module": "frontend",
+        "description": "Video player controls overlapping on small screens",
+        "symptoms": "Play button and progress bar overlap, unclickable",
+        "solution": "Use flexbox with flex-wrap and minimum widths for controls.",
+        "difficulty": "medium",
+        "file": "components/VideoPlayer.css"
+    },
+    {
+        "id": "BUG052",
+        "module": "frontend",
+        "description": "Notification badge count not updating in real-time",
+        "symptoms": "Badge shows stale count until page refresh",
+        "solution": "Subscribe to WebSocket events and update badge from notification context.",
+        "difficulty": "medium",
+        "file": "components/NotificationBadge.jsx"
+    },
+    {
+        "id": "BUG053",
+        "module": "frontend",
+        "description": "Calendar month navigation showing wrong month",
+        "symptoms": "Clicking next month sometimes skips a month",
+        "solution": "Use date-fns addMonths instead of manual month arithmetic.",
+        "difficulty": "medium",
+        "file": "components/Calendar.jsx"
+    },
+    {
+        "id": "BUG054",
+        "module": "frontend",
+        "description": "Memory leak from unsubscribed event listeners",
+        "symptoms": "Browser memory usage grows over extended sessions",
+        "solution": "Add cleanup return function in useEffect to remove listeners.",
+        "difficulty": "medium",
+        "file": "hooks/useWindowResize.js"
+    },
+    {
+        "id": "BUG055",
+        "module": "frontend",
+        "description": "Slider thumb not draggable on touch devices",
+        "symptoms": "Range slider works with mouse but not on mobile",
+        "solution": "Add touch-action: none CSS and touchstart/touchmove handlers.",
+        "difficulty": "medium",
+        "file": "components/RangeSlider.jsx"
+    },
+    {
+        "id": "BUG056",
+        "module": "frontend",
+        "description": "Rich text editor toolbar buttons not working",
+        "symptoms": "Clicking Bold/Italic does nothing, no formatting applied",
+        "solution": "Prevent toolbar button from stealing focus from editor. Use onMouseDown.",
+        "difficulty": "hard",
+        "file": "components/RichTextEditor.jsx"
+    },
+    {
+        "id": "BUG057",
+        "module": "frontend",
+        "description": "Skeleton loader not matching actual content layout",
+        "symptoms": "Visible layout shift when content replaces skeleton",
+        "solution": "Match skeleton dimensions exactly to content and use same container.",
+        "difficulty": "easy",
+        "file": "components/Skeleton.jsx"
+    },
+    {
+        "id": "BUG058",
+        "module": "frontend",
+        "description": "State loss when navigating back in browser",
+        "symptoms": "Form data lost when using browser back button",
+        "solution": "Persist form state to sessionStorage and restore on mount.",
+        "difficulty": "medium",
+        "file": "hooks/useFormPersist.js"
+    },
+    {
+        "id": "BUG059",
+        "module": "frontend",
+        "description": "Error boundary not catching async errors",
+        "symptoms": "Unhandled promise rejections crash the app without fallback UI",
+        "solution": "Add window unhandledrejection listener and propagate to error boundary.",
+        "difficulty": "hard",
+        "file": "components/ErrorBoundary.jsx"
+    },
+    {
+        "id": "BUG060",
+        "module": "frontend",
+        "description": "CSS variables not working in IE11",
+        "symptoms": "Styles broken for IE11 users, variables showing as undefined",
+        "solution": "Add css-vars-ponyfill or provide fallback values for critical styles.",
+        "difficulty": "medium",
+        "file": "styles/variables.css"
+    }
+]

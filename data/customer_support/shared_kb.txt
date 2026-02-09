@@ -1,0 +1,39 @@
+SHARED KNOWLEDGE BASE
+=====================
+
+Product Information
+-------------------
+- Product Name: SmartHome Hub v3.0
+- Company: TechCorp Inc.
+- Support Hours: 24/7 via chat and email, phone 9am-9pm EST
+- Website: support.techcorp.com
+
+Escalation Paths
+----------------
+- Technical Issues: Level 1 -> Level 2 -> Engineering
+- Billing Issues: Level 1 -> Billing Team -> Finance Manager
+- Mixed Issues: Coordinate between Technical and Billing teams
+- Executive Escalation: For unresolved issues after 3 contacts
+
+Pro Plan Features (Shared Knowledge)
+------------------------------------
+- Priority Support: <2 hour response time guarantee
+- Advanced Analytics: Usage patterns, predictive maintenance
+- 500GB Cloud Storage: Automatic backup of device settings
+- Up to 50 Devices: Hub supports more devices than Basic plan
+- Custom Automations: Complex if-then rules and schedules
+
+Upgrade Process (Both Teams Need)
+---------------------------------
+1. Billing: Process plan change, apply prorated charges
+2. Technical: Activate new features, configure storage
+3. Both: Confirm customer has access to all new features
+4. Follow-up: 7-day check-in email to ensure satisfaction
+
+Customer Satisfaction Guidelines
+--------------------------------
+- First response within 1 hour
+- Resolution target: <24 hours
+- CSAT survey after every ticket
+- Escalate if customer expresses frustration twice
+- Retention offer: 1 month free for customers considering cancellation

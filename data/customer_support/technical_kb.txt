@@ -1,0 +1,30 @@
+TECHNICAL SUPPORT KNOWLEDGE BASE
+================================
+
+WiFi Troubleshooting
+--------------------
+- Channel Interference: Use channels 1, 6, or 11 for 2.4GHz (non-overlapping)
+- 5GHz Recommendation: Less congested, faster speeds, shorter range
+- Firmware Updates: Check Settings > System > Firmware monthly
+- Router Placement: Center of home, elevated, away from microwaves/cordless phones
+
+Common Error Codes
+------------------
+- E001: Connection Lost - Check internet, restart router and hub
+- E002: Authentication Failed - Re-enter WiFi password, check WPA2 settings
+- E003: Timeout - Network congestion, try off-peak hours
+- E004: Device Limit Reached - Maximum 50 devices per hub
+
+Device Setup
+------------
+- Factory Reset: Hold button 10 seconds until LED flashes
+- Pairing Mode: Double-click main button, LED turns blue
+- Firmware Update: Automatic when connected, manual via Settings
+- Range Extender: Place halfway between hub and weak signal area
+
+Network Diagnostics
+-------------------
+- Speed Test: Settings > Diagnostics > Speed Test
+- Signal Strength: Green (excellent) > Yellow (good) > Red (poor)
+- Device List: See all connected devices in app
+- Port Forwarding: Advanced Settings > Network > Port Forwarding
